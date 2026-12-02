@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horno Azul · Panadería de barrio</title>
+
+  <!-- =========================================================
+       PEGA AQUÍ TU ETIQUETA DE GOOGLE ANALYTICS 4 (gtag.js)
+       Justo debajo de esta línea, dentro del <head>.
+       Ejemplo (cambia G-XXXXXXXXXX por tu ID de medición):
+
+       <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+       <script>
+         window.dataLayer = window.dataLayer || [];
+         function gtag(){dataLayer.push(arguments);}
+         gtag('js', new Date());
+         gtag('config', 'G-XXXXXXXXXX');
+       </script>
+       ========================================================= -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --azul: #1f3fa8;
+      --azul-oscuro: #142a73;
+      --trigo: #f2c14e;
+      --miga: #fffdf7;
+      --tinta: #1b1b22;
+      --gris: #5b5e6b;
+      --linea: #e3e1d8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--tinta);
+      background: var(--miga);
+      line-height: 1.55;
+    }
+    a { color: var(--azul); }
+    img { max-width: 100%; }
+    .envoltorio { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+
+    header.barra {
+      background: var(--azul);
+      color: #fff;
+    }
+    header.barra .envoltorio {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; padding-top: .9rem; padding-bottom: .9rem; flex-wrap: wrap;
+    }
+    .logo { font-weight: 800; font-size: 1.35rem; letter-spacing: -.01em; color: #fff; text-decoration: none; }
+    nav a { color: #fff; text-decoration: none; margin-left: 1.1rem; font-weight: 600; }
+    nav a:hover { text-decoration: underline; }
+
+    .portada {
+      background:
+        repeating-linear-gradient(45deg, transparent 0 22px, rgba(255,255,255,.06) 22px 24px),
+        var(--azul);
+      color: #fff;
+      padding: 4.5rem 0 5rem;
+    }
+    .portada h1 {
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      line-height: .98; margin: 0 0 1.25rem; font-weight: 800; letter-spacing: -.03em;
+      max-width: 12ch;
+    }
+    .portada p { font-size: 1.2rem; max-width: 46ch; margin: 0 0 2rem; color: #dfe5fb; }
+
+    .boton {
+      display: inline-block; border: 0; cursor: pointer; font: inherit; font-weight: 600;
+      padding: .8rem 1.4rem; border-radius: 999px; text-decoration: none;
+      background: var(--trigo); color: var(--tinta);
+    }
+    .boton:hover { filter: brightness(1.05); }
+    .boton.secundario { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #fff; margin-left: .5rem; }
+    .boton:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 3px solid var(--trigo); outline-offset: 3px;
+    }
+
+    section { padding: 4rem 0; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0 0 .5rem; letter-spacing: -.02em; }
+    .intro { color: var(--gris); max-width: 60ch; margin: 0 0 2rem; }
+
+    .productos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+    .producto { border-top: 4px solid var(--azul); padding-top: 1rem; }
+    .producto h3 { margin: 0 0 .25rem; font-size: 1.25rem; }
+    .producto p { margin: 0 0 .75rem; color: var(--gris); }
+    .precio { font-weight: 800; font-size: 1.2rem; display: block; margin-bottom: .75rem; }
+    .producto .boton { background: var(--azul); color: #fff; padding: .6rem 1.1rem; }
+
+    .carrito {
+      margin-top: 2rem; padding: 1rem 1.25rem; background: #eef1fb; border-radius: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+
+    .franja { background: var(--trigo); }
+    .franja .envoltorio { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; }
+    .franja p { margin: 0; font-size: 1.3rem; font-weight: 600; max-width: 40ch; }
+    .franja .boton { background: var(--tinta); color: #fff; }
+
+    .dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    @media (max-width: 760px) { .dos-columnas { grid-template-columns: 1fr; } .boton.secundario { margin: .75rem 0 0; } }
+
+    form label { display: block; font-weight: 600; margin: 1rem 0 .3rem; }
+    form input, form textarea, form select {
+      width: 100%; font: inherit; padding: .7rem .8rem; border: 1.5px solid var(--linea);
+      border-radius: 8px; background: #fff;
+    }
+    form .boton { margin-top: 1.25rem; background: var(--azul); color: #fff; }
+
+    .datos p { margin: 0 0 .6rem; }
+
+    footer { background: var(--azul-oscuro); color: #c9d2f3; padding: 2rem 0; font-size: .95rem; }
+    footer a { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <header class="barra">
+    <div class="envoltorio">
+      <a class="logo" href="index.html">Horno Azul</a>
+      <nav>
+        <a href="#productos">Productos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="portada">
+      <div class="envoltorio">
+        <h1>Pan de masa madre, cada mañana</h1>
+        <p>Horneamos desde las 6:00 en el barrio. Encarga hoy y recoge mañana recién salido del horno.</p>
+        <a class="boton" id="cta-encargar" href="#productos">Ver productos</a>
+        <a class="boton secundario" id="cta-contacto" href="#contacto">Escríbenos</a>
+      </div>
+    </div>
+
+    <section id="productos">
+      <div class="envoltorio">
+        <h2>Productos</h2>
+        <p class="intro">Pulsa "Añadir al carrito" para simular una compra. Cada botón tiene un id y atributos data- para que puedas medirlo como evento.</p>
+
+        <div class="productos">
+          <article class="producto">
+            <h3>Hogaza de centeno</h3>
+            <p>Corteza crujiente, 800 g.</p>
+            <span class="precio">4,20 €</span>
+            <button class="boton btn-carrito" id="add-centeno" data-item-id="P001" data-item-name="Hogaza de centeno" data-price="4.20">Añadir al carrito</button>
+          </article>
+          <article class="producto">
+            <h3>Baguette tradicional</h3>
+            <p>Fermentación lenta de 24 h.</p>
+            <span class="precio">1,60 €</span>
+            <button class="boton btn-carrito" id="add-baguette" data-item-id="P002" data-item-name="Baguette tradicional" data-price="1.60">Añadir al carrito</button>
+          </article>
+          <article class="producto">
+            <h3>Croissant de mantequilla</h3>
+            <p>Hojaldre hecho a mano.</p>
+            <span class="precio">1,90 €</span>
+            <button class="boton btn-carrito" id="add-croissant" data-item-id="P003" data-item-name="Croissant de mantequilla" data-price="1.90">Añadir al carrito</button>
+          </article>
+          <article class="producto">
+            <h3>Bizcocho de limón</h3>
+            <p>Para 6 personas.</p>
+            <span class="precio">9,50 €</span>
+            <button class="boton btn-carrito" id="add-bizcocho" data-item-id="P004" data-item-name="Bizcocho de limón" data-price="9.50">Añadir al carrito</button>
+          </article>
+        </div>
+
+        <div class="carrito" aria-live="polite">
+          <span id="carrito-texto">Tu carrito está vacío.</span>
+          <a class="boton" id="btn-finalizar" href="gracias.html?origen=compra">Finalizar pedido</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="franja">
+      <div class="envoltorio">
+        <p>Descarga la carta completa con precios y alérgenos.</p>
+        <a class="boton" id="descarga-carta" href="carta-horno-azul.pdf" download>Descargar carta (PDF)</a>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="envoltorio dos-columnas">
+        <div>
+          <h2>Contacto</h2>
+          <p class="intro">Al enviar el formulario irás a una página de agradecimiento, ideal para medir conversiones.</p>
+          <form id="form-contacto" action="gracias.html" method="get">
+            <input type="hidden" name="origen" value="formulario">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" required autocomplete="name">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required autocomplete="email">
+            <label for="motivo">Motivo</label>
+            <select id="motivo" name="motivo">
+              <option value="encargo">Hacer un encargo</option>
+              <option value="evento">Pedido para un evento</option>
+              <option value="otro">Otra consulta</option>
+            </select>
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="4"></textarea>
+            <button class="boton" type="submit" id="btn-enviar">Enviar mensaje</button>
+          </form>
+        </div>
+        <div class="datos">
+          <h2>Dónde estamos</h2>
+          <p>Calle del Trigo, 12 · Madrid</p>
+          <p>Lunes a sábado, de 6:00 a 14:00</p>
+          <p><a id="link-telefono" href="tel:+34910000000">910 000 000</a></p>
+          <p><a id="link-email" href="mailto:hola@hornoazul.example">hola@hornoazul.example</a></p>
+          <p><a id="link-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener">Síguenos en Instagram</a></p>
+          <p><a id="link-mapa" href="https://www.google.com/maps" target="_blank" rel="noopener">Cómo llegar</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="envoltorio">
+      Horno Azul es una web ficticia creada para practicar la implementación de Google Analytics 4.
+    </div>
+  </footer>
+
+  <script>
+    // Carrito de prueba (solo visual, no guarda nada)
+    let unidades = 0, total = 0;
+    document.querySelectorAll('.btn-carrito').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        unidades++;
+        total += parseFloat(btn.dataset.price);
+        document.getElementById('carrito-texto').textContent =
+          unidades + (unidades === 1 ? ' producto' : ' productos') + ' · ' + total.toFixed(2).replace('.', ',') + ' €';
+
+        // ---- EJERCICIO: descomenta para enviar el evento add_to_cart a GA4 ----
+        // gtag('event', 'add_to_cart', {
+        //   currency: 'EUR',
+        //   value: parseFloat(btn.dataset.price),
+        //   items: [{ item_id: btn.dataset.itemId, item_name: btn.dataset.itemName, price: parseFloat(btn.dataset.price), quantity: 1 }]
+        // });
+      });
+    });
+  </script>
+</body>
+</html>
